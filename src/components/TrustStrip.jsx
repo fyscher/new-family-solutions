@@ -8,7 +8,7 @@ const stripVariants = {
 
 const stats = [
   { number: "19+", label: "Years supporting Alberta families" },
-  { number: "1–2", label: "Business days response time" },
+  { number: "7", label: "Days a week — days, evenings & weekends" },
   { number: "♥", label: "Family-founded. Family-focused. Since 2007." },
 ];
 
