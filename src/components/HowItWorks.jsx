@@ -29,7 +29,7 @@ const steps = [
   {
     number: "1",
     heading: "Reach Out",
-    body: "Send us a message at any time. No commitment, no rush, and no wrong questions. We're here to listen first.",
+    body: "Send us a message any time — including evenings and weekends. No commitment, no rush, and no wrong questions. We're here when your family needs us, not just during business hours.",
   },
   {
     number: "2",

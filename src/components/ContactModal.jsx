@@ -39,7 +39,9 @@ const ContactModal = ({ onClose }) => {
   const [submitStatus, setSubmitStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  useEffect(() => { loadRecaptcha(); }, []);
+  useEffect(() => {
+    loadRecaptcha();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -71,7 +73,10 @@ const ContactModal = ({ onClose }) => {
       if (!res.ok) throw new Error(json.error || `${res.status}`);
       setSubmitStatus("success");
     } catch (err) {
-      setErrorMessage(err.message || "Something went wrong. Please try again or contact us directly.");
+      setErrorMessage(
+        err.message ||
+          "Something went wrong. Please try again or contact us directly.",
+      );
       setSubmitStatus("error");
     }
   };
@@ -99,12 +104,14 @@ const ContactModal = ({ onClose }) => {
           </button>
           <h2>Contact Us</h2>
           <p>
-            Whether you&apos;re looking to inquire about services, make a
-            referral, ask a question, or explore how we can support your child
-            or family — we&apos;re here to help. A member of our team will
-            respond within <strong>1–2 business days</strong>.
+            Whether you&apos;re looking for more information, have a question,
+            or are ready to get started, we&apos;re here to help. You can give
+            us a call or complete the form below, and a member of our team will
+            be in touch within <strong>1–2 business days</strong>.
           </p>
-          <a href="tel:5877351713" className="modal-phone">587-735-1713</a>
+          <a href="tel:5877351713" className="modal-phone">
+            587-735-1713
+          </a>
           <p className="modal-location">
             Edmonton &middot; St. Albert &middot; Sherwood Park &middot; Leduc
             &middot; Spruce Grove &middot; and surrounding communities
@@ -273,8 +280,8 @@ const ContactModal = ({ onClose }) => {
                   <span className="radio-dot" />
                   <span className="radio-option-label">
                     <strong>Behavioral / Developmental Support</strong>
-                    Focused support to help your child develop positive behaviors,
-                    build confidence, and make meaningful change.
+                    Focused support to help your child develop positive
+                    behaviors, build confidence, and make meaningful change.
                   </span>
                 </label>
                 <label className="radio-option">
