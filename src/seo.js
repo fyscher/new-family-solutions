@@ -1,4 +1,4 @@
-export const SITE_URL = "https://silver-parfait-f39620.netlify.app";
+export const SITE_URL = "https://www.newfamilysolutions.com";
 export const SITE_NAME = "New Family Solutions";
 
 export const pages = {
