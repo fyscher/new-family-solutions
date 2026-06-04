@@ -81,7 +81,7 @@ if (!($recaptchaJson['success'] ?? false) || ($recaptchaJson['score'] ?? 0) < 0.
 
 $specialized = 'services@newfamilysolutions.com';
 $behavioural = 'admin@newfamilysolutions.com';
-$bcc         = 'susan@newfamilysolutions.com';
+$bcc         = 'info@newfamilysolutions.com';
 
 if ($program === 'specialized-services') {
     $to = $specialized;
