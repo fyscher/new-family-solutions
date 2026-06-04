@@ -1,5 +1,11 @@
 Options -MultiViews
 RewriteEngine On
+
+# Canonicalize: non-www → www
+RewriteCond %{HTTP_HOST} ^newfamilysolutions\.com$ [NC]
+RewriteRule ^(.*)$ https://www.newfamilysolutions.com/$1 [R=301,L]
+
+# SPA fallback
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [QL]
