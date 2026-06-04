@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .env
+public/mail.php
 
 # Editor directories and files
 .vscode/*

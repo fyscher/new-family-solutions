@@ -56,7 +56,8 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 // reCAPTCHA v3 verification
-$recaptchaSecret = 'update_secret_key';
+// Get your secret key from https://www.google.com/recaptcha/admin
+$recaptchaSecret = 'YOUR_RECAPTCHA_SECRET_KEY';
 $recaptchaToken  = trim($data['recaptchaToken'] ?? '');
 
 if (empty($recaptchaToken)) {
