@@ -5,12 +5,25 @@ ob_start();
 
 header('Content-Type: application/json');
 
+require __DIR__ . '/phpmailer/Exception.php';
+require __DIR__ . '/phpmailer/PHPMailer.php';
+require __DIR__ . '/phpmailer/SMTP.php';
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+use PHPMailer\PHPMailer\Exception;
+
 function respond($status, $payload) {
     http_response_code($status);
     ob_clean();
     echo json_encode($payload);
     exit;
 }
+
+// SMTP credentials — use a Google Workspace App Password (not the real password)
+// Generate one at: myaccount.google.com → Security → App Passwords
+define('SMTP_USER', 'info@newfamilysolutions.com');
+define('SMTP_PASS', 'YOUR_16_CHARACTER_APP_PASSWORD');
 
 // Only accept POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -80,20 +93,20 @@ if (!($recaptchaJson['success'] ?? false) || ($recaptchaJson['score'] ?? 0) < 0.
     respond(400, ['error' => 'Captcha verification failed. Please try again.']);
 }
 
+// Recipients
 $specialized = 'services@newfamilysolutions.com';
 $behavioural = 'admin@newfamilysolutions.com';
 $bcc         = 'info@newfamilysolutions.com';
 
 if ($program === 'specialized-services') {
-    $to = $specialized;
+    $to = [$specialized];
 } elseif ($program === 'behavioural-support') {
-    $to = $behavioural;
+    $to = [$behavioural];
 } else {
-    // 'unsure' or no selection — send to both
-    $to = $specialized . ', ' . $behavioural;
+    $to = [$specialized, $behavioural];
 }
-$subject = "New Inquiry — $firstName $lastName";
 
+// Build body
 $body  = "New inquiry from the New Family Solutions contact form.\n\n";
 $body .= "=== Contact ===\n";
 $body .= "Name:               $firstName $lastName\n";
@@ -121,14 +134,32 @@ if ($howHeard) {
     $body .= $howHeard . "\n";
 }
 
-$headers  = "From: noreply@newfamilysolutions.com\r\n";
-$headers .= "Reply-To: $email\r\n";
-$headers .= "Bcc: $bcc\r\n";
-$headers .= "X-Mailer: PHP/" . phpversion();
+// Send via PHPMailer
+$mail = new PHPMailer(true);
 
-$sent = mail($to, $subject, $body, $headers);
+try {
+    $mail->isSMTP();
+    $mail->Host       = 'smtp.gmail.com';
+    $mail->SMTPAuth   = true;
+    $mail->Username   = SMTP_USER;
+    $mail->Password   = SMTP_PASS;
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port       = 587;
 
-respond($sent ? 200 : 500, $sent
-    ? ['success' => true]
-    : ['error' => 'Failed to send. Please try again.']
-);
+    $mail->setFrom(SMTP_USER, 'New Family Solutions');
+    $mail->addReplyTo($email, "$firstName $lastName");
+
+    foreach ($to as $recipient) {
+        $mail->addAddress($recipient);
+    }
+    $mail->addBCC($bcc);
+
+    $mail->Subject = "New Inquiry — $firstName $lastName";
+    $mail->Body    = $body;
+    $mail->isHTML(false);
+
+    $mail->send();
+    respond(200, ['success' => true]);
+} catch (Exception $e) {
+    respond(500, ['error' => 'Failed to send. Please try again.']);
+}
