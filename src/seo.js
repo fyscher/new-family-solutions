@@ -23,6 +23,13 @@ export const pages = {
     canonical: `${SITE_URL}/our-team`,
     ogType: "website",
   },
+  privacyPolicy: {
+    title: `Privacy Policy | ${SITE_NAME}`,
+    description:
+      "Learn how New Family Solutions collects, uses, and protects your personal information in accordance with Alberta's PIPA.",
+    canonical: `${SITE_URL}/privacy-policy`,
+    ogType: "website",
+  },
 };
 
 export const organizationSchema = {

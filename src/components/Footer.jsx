@@ -10,7 +10,12 @@ const Footer = () => {
         <Link to="/about-us">About Us</Link>
         <Link to="/our-team">Our Team</Link>
       </nav>
-      <p className="footer-copy">© 2026 New Family Solutions</p>
+      <p className="footer-copy">
+        © 2026 New Family Solutions &nbsp;·&nbsp;{" "}
+        <Link to="/privacy-policy" className="footer-privacy-link">
+          Privacy Policy
+        </Link>
+      </p>
     </footer>
   );
 };
