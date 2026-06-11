@@ -118,17 +118,6 @@ const ContactModal = ({ onClose }) => {
           </p>
         </div>
 
-        {/* Site update notice */}
-        <div className="modal-notice">
-          <p>
-            We&apos;re currently updating our website with a fresh new design.
-            While we put the finishing touches on this form, please call{" "}
-            <strong>587-735-1713</strong> above to reach us &mdash; we&apos;d
-            love to hear from you and want to make sure your message doesn&apos;t
-            get missed.
-          </p>
-        </div>
-
         {/* Form */}
         {submitStatus === "success" ? (
           <div className="form-success">
