@@ -20,10 +20,10 @@ function respond($status, $payload) {
     exit;
 }
 
-// SMTP credentials — use a Google Workspace App Password (not the real password)
-// Generate one at: myaccount.google.com → Security → App Passwords
-define('SMTP_USER', 'info@newfamilysolutions.com');
-define('SMTP_PASS', 'YOUR_16_CHARACTER_APP_PASSWORD');
+// SMTP credentials — a Spacemail mailbox used only for sending.
+// Recipients (services@/admin@/susan@) remain on Google Workspace and are unaffected.
+define('SMTP_USER', 'noreply@newfamilysolutions.com');
+define('SMTP_PASS', 'YOUR_SPACEMAIL_MAILBOX_PASSWORD');
 
 // Only accept POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -96,7 +96,7 @@ if (!($recaptchaJson['success'] ?? false) || ($recaptchaJson['score'] ?? 0) < 0.
 // Recipients
 $specialized = 'services@newfamilysolutions.com';
 $behavioural = 'admin@newfamilysolutions.com';
-$bcc         = 'info@newfamilysolutions.com';
+$bcc         = 'susan@newfamilysolutions.com';
 
 if ($program === 'specialized-services') {
     $to = [$specialized];
@@ -138,8 +138,9 @@ if ($howHeard) {
 $mail = new PHPMailer(true);
 
 try {
+    $mail->CharSet    = 'UTF-8';
     $mail->isSMTP();
-    $mail->Host       = 'smtp.gmail.com';
+    $mail->Host       = 'mail.spacemail.com';
     $mail->SMTPAuth   = true;
     $mail->Username   = SMTP_USER;
     $mail->Password   = SMTP_PASS;

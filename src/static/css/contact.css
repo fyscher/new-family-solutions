@@ -89,22 +89,6 @@
   opacity: 0.8;
 }
 
-.modal-notice {
-  margin: 1.25rem 2rem 0;
-  padding: 0.9rem 1.1rem;
-  background: var(--60);
-  border-left: 3px solid var(--5b);
-  border-radius: 0 6px 6px 0;
-}
-
-.modal-card .modal-notice p {
-  margin: 0;
-  font-family: "Zain", sans-serif;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--30);
-}
-
 .modal-location {
   margin-top: 0.85rem !important;
   padding-top: 0.75rem;
