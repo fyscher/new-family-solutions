@@ -35,7 +35,7 @@ const values = [
     body: "We lead with empathy. Every family comes to us at a different point in their journey, and we meet them exactly where they are.",
   },
   {
-    heading: "Individualised Care",
+    heading: "Individualized Care",
     body: "No two children are the same. We tailor every support plan to your child's unique strengths, challenges, and goals.",
   },
   {
