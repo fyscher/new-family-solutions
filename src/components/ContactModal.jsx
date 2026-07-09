@@ -112,10 +112,7 @@ const ContactModal = ({ onClose }) => {
           <a href="tel:5877351713" className="modal-phone">
             587-735-1713
           </a>
-          <p className="modal-location">
-            Edmonton &middot; St. Albert &middot; Sherwood Park &middot; Leduc
-            &middot; Spruce Grove &middot; and surrounding communities
-          </p>
+          <p className="modal-location">Edmonton and surrounding areas</p>
         </div>
 
         {/* Form */}
